@@ -3,6 +3,7 @@
 ## Next
 
 * Add rails credentials support ([#355](https://github.com/rubyconfig/config/pull/355))
+* Parse ENV values in base 10 so values like `"012"` are no longer misread as octal ([#393](https://github.com/rubyconfig/config/pull/393))
 
 ## 5.6.1
 
