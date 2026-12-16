@@ -44,6 +44,28 @@ module Config::Sources
           expect(results['action_mailer']['enabled']).to eq('true')
         end
 
+        it 'should parse numeric values as base 10 regardless of leading zeros or base prefixes' do
+          source = EnvSource.new({
+                                   'Settings.LEADING_ZERO' => '012',
+                                   'Settings.LEADING_ZEROS' => '09',
+                                   'Settings.HEX_LIKE' => '0x10',
+                                   'Settings.BINARY_LIKE' => '0b101'
+                                 })
+          results = source.load
+
+          # "012" must be the decimal 12, not octal 10
+          expect(results['leading_zero']).to eq(12)
+          expect(results['leading_zero']).to be_a(Integer)
+
+          # "09" is not valid octal, but it is a valid decimal integer (9), not a float
+          expect(results['leading_zeros']).to eq(9)
+          expect(results['leading_zeros']).to be_a(Integer)
+
+          # Values with base prefixes are not decimal numbers and must stay strings
+          expect(results['hex_like']).to eq('0x10')
+          expect(results['binary_like']).to eq('0b101')
+        end
+
         describe 'arrays' do
           before(:each) do
             Config.env_parse_arrays = true
