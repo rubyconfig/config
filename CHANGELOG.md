@@ -2,6 +2,8 @@
 
 ## Next
 
+## 5.7.0
+
 * Add rails credentials support ([#355](https://github.com/rubyconfig/config/pull/355))
 
 ## 5.6.1
