@@ -86,7 +86,16 @@ module Config
         when 'true'
           true
         else
-          Integer(v) rescue Float(v) rescue v
+          # Parse numbers in base 10. Integer(v) without an explicit base reads
+          # a leading "0" as octal (so "012" becomes 10) and a "0x"/"0b" prefix
+          # as hex/binary, while Float(v) also parses "0x" hex floats - all of
+          # which silently corrupt config values. Non-decimal strings are kept
+          # untouched.
+          begin
+            Integer(v, 10)
+          rescue ArgumentError, TypeError
+            v.is_a?(String) && v.match?(/\A\s*[-+]?0x/i) ? v : (Float(v) rescue v)
+          end
         end
       end
     end
