@@ -55,6 +55,14 @@ You can now edit them to adjust to your needs.
 
 > Note: By default, the config environment will match the Rails environment (`Rails.env`). This can be changed by setting `config.environment`.
 
+You can also define your own settings files and load them in the initializer:
+
+```ruby
+Config.setup do |config|
+  config.load_and_set_settings("/path/to/yaml1", "/path/to/yaml2", ...)
+end
+```
+
 ### Installing on Padrino
 
 Add the gem to your `Gemfile` and run `bundle install` to install it. Then edit `app.rb` and register `Config`
@@ -290,6 +298,7 @@ After installing `Config` in Rails, you will find automatically generated file t
 * `evaluate_erb_in_yaml` - evaluate ERB in YAML config files. Set to false if the config file contains ERB that should not be evaluated at load time. Default: `true`
 * `file_name` - name of the file to store general keys accessible in all environments. Default: `'settings'` - located at `config/settings.yml`
 * `dir_name` - name of the directory to store environment-specific files. Default: `'settings'` - located at `config/settings/`
+* `use_rails_credentials` - evaluate Rails credentials and secrets (for rails < 7.2) if loaded with `RAILS_MASTER_KEY` or `config/master.key`. Can be access using `Settings.secret.secret_key_base`. `ENV` will still override this as it takes precedent.
 
 ### Merge customization
 
