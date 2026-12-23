@@ -53,6 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: check
     if: needs.check.outputs.release == 'true'
+    environment: release
     permissions:
       # Push the tag and create the GitHub release.
       contents: write
