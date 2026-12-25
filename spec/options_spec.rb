@@ -175,6 +175,20 @@ describe Config::Options do
         expect(config['meaning_of_life']).to eq(42)
       end
     end
+
+    context 'source is a frozen hash' do
+      let(:hash_source) {
+        { 'size' => 5, 'tvrage' => { 'port' => 80 }.freeze, 'servers' => [{ 'name' => 'a' }.freeze].freeze }.freeze
+      }
+
+      it 'should merge the following values without changing the hash' do
+        config.prepend_source!(hash_source)
+        config.reload!
+
+        expect(config.tvrage.to_hash).to eq(port: 80, service_url: 'http://services.tvrage.com', cache: 500)
+        expect(hash_source['tvrage']).to eq('port' => 80)
+      end
+    end
   end
 
   context 'when fail_on_missing option' do

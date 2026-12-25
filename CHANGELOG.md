@@ -2,6 +2,8 @@
 
 ## Next
 
+* Fix `reload!` merging the other sources into the hash passed to `prepend_source!` ([#396](https://github.com/rubyconfig/config/pull/396))
+
 ## 5.7.0
 
 * Add rails credentials support ([#355](https://github.com/rubyconfig/config/pull/355))
