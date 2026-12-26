@@ -522,7 +522,7 @@ For example, the plaintext secret might look like this:
 ```json
 {
   "Settings.foo": "hello",
-  "Settings.bar": "world",
+  "Settings.bar": "world"
 }
 ```
 
